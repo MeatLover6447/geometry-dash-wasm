@@ -3,6 +3,7 @@ import {createServer,gameTarget} from '../serve.mjs';
 import {readFile} from 'node:fs/promises';
 assert.equal(gameTarget('http://www.boomlings.com/database/getGJLevels21.php').protocol,'https:');
 assert.equal(gameTarget('https://geometrydashcontent.b-cdn.net/songs/467339.mp3').hostname,'geometrydashcontent.b-cdn.net');
+assert.equal(gameTarget(encodeURIComponent(encodeURIComponent('https://www.boomlings.com/database/getCustomContentURL.php'))).pathname,'/database/getCustomContentURL.php');
 for(const url of ['http://127.0.0.1/','http://localhost/','file:///C:/Windows/win.ini','https://evil.example/','https://www.boomlings.com.evil.example/','https://user:secret@www.boomlings.com/','https://www.boomlings.com:444/'])assert.throws(()=>gameTarget(url));
 for(const host of ['www.robtopgames.org','www.robtopgames.net']){
   assert.equal(gameTarget(`http://${host}/database/accounts/syncGJAccountNew.php`).protocol,'https:');

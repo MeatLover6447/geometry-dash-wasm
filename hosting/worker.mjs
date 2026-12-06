@@ -10,7 +10,9 @@ async function assets(request,env){
 const accountHosts=new Set(['www.robtopgames.org','www.robtopgames.net']);
 const hosts=new Set(['boomlings.com','www.boomlings.com','accounts.boomlings.com','geometrydashcontent.com','www.geometrydashcontent.com','download.geometrydashcontent.com','geometrydashfiles.b-cdn.net','geometrydashcontent.b-cdn.net','newgrounds.com','www.newgrounds.com','audio.ngfiles.com','api.newgrounds.com',...accountHosts]);
 export function gameTarget(value){
- const url=new URL(value);
+ let url;
+ for(let i=0;i<4;i++)try{url=new URL(value);break;}catch(error){if(i===3)throw error;value=decodeURIComponent(value);}
+ if(!url)throw Error('Unsupported game service');
  if(!['http:','https:'].includes(url.protocol)||!hosts.has(url.hostname)||url.username||url.password||url.port)throw Error('Unsupported game service');
  if(accountHosts.has(url.hostname)){
   if(!/^\/database\/accounts\/(?:sync|backup)GJAccountNew\.php$/.test(url.pathname))throw Error('Unsupported account service');
