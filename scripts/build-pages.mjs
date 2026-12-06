@@ -18,7 +18,7 @@ const proxy='"/__proxy?url=" + encodeURIComponent(path)';
 assert.equal(loader.split(proxy).length-1,1,'Expected exactly one game service proxy URL');
 const chunks='  var chunks = [];';
 assert.equal(loader.split(chunks).length-1,1,'Expected exactly one native HTTP response queue');
-let pagesRuntime=loader.replace(chunks,chunks+'\n  var requestUrl = window.GD_SERVICE_PROXY ? window.GD_SERVICE_PROXY + encodeURIComponent(UTF8ToString(proxy)) : UTF8ToString(proxy);');
+let pagesRuntime=loader.replace(chunks,chunks+'\n  var gdTargetUrl = UTF8ToString(proxy);\n  for (var gdUrlDecodeCount = 0; gdUrlDecodeCount < 3 && /^https?%3a%2f%2f/i.test(gdTargetUrl); gdUrlDecodeCount++) {\n    try { gdTargetUrl = decodeURIComponent(gdTargetUrl); } catch (e) { break; }\n  }\n  var requestUrl = window.GD_SERVICE_PROXY ? window.GD_SERVICE_PROXY + encodeURIComponent(gdTargetUrl) : gdTargetUrl;');
 const startLog='console.log("[http] start id=" + id + " live=" + live + " " + (is_post ? "POST " : "GET ") + UTF8ToString(proxy));';
 assert.equal(pagesRuntime.split(startLog).length-1,1,'Expected exactly one native HTTP start log');
 pagesRuntime=pagesRuntime.replace(startLog,'console.log("[http] start id=" + id + " live=" + live + " " + (is_post ? "POST " : "GET ") + requestUrl);');
